@@ -34,7 +34,7 @@ public class FilterTaskAuth extends OncePerRequestFilter{
 
                 var servletPath = request.getServletPath();
 
-                if(servletPath.equals("/tasks/")){ //rotas
+                if(servletPath.startsWith("/tasks/")){ //rotas; Falo que o serveletpath começa com /tasks, para contemplar os path que tbm tenham id
 
                     // Pega a autenticação (usuario e senha)
                     var authorization = request.getHeader("Authorization");
@@ -58,11 +58,13 @@ public class FilterTaskAuth extends OncePerRequestFilter{
           // Valida senha
           var passwordVerify = BCrypt.verifyer().verify(password.toCharArray(), user.getPassword());
           if(passwordVerify.verified){
+
+            // Segue a rota se os passos anteriores estiver tudo OK
+            request.setAttribute("idUser", user.getId()); //forçando que o atributo set o ID do usuario e no controller recupera as info
             filterChain.doFilter(request, response);
           } else {
             response.sendError(401);
           }
-          // Segue a rota se os passos anteriores estiver tudo OK
 
         }
 
