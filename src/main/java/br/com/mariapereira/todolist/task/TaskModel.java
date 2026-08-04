@@ -44,4 +44,11 @@ public class TaskModel {
 
     @CreationTimestamp
     private LocalDateTime createdAt;
+
+    public void setTitle(String title) throws Exception{ // Repassando responsabilidade para quem está chamando o title com throws Exception
+        if(title.length() > 50){   
+            throw new Exception("O campo title deve conter no máximo 50 caracteres"); //Usando excessão tratavel para gerar mnsg amigavel de erro
+        }
+        this.title = title;
+    }
 }
